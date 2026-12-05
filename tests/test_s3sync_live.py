@@ -61,8 +61,6 @@ def main():
 
         # Push. Use our environment vars to point at play.min.io.
         os.environ["S3_ENDPOINT"] = s3.PLAY_ENDPOINT
-        os.environ["S3_ACCESS"] = s3.PLAY_ACCESS
-        os.environ["S3_SECRET"] = s3.PLAY_SECRET
         os.environ["S3_INSECURE"] = "0"     # requests can verify certs
 
         print("=== PUSH ===")

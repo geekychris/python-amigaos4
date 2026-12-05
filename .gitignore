@@ -20,3 +20,7 @@ release/
 X5000-logs/
 X5000-logs.info
 x5000-log*
+
+# Local S3 credentials (copy the *.example files; never commit the real ones)
+tools/s3cli/s3-env-local
+tools/s3cli/s3-env-play

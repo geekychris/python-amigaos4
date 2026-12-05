@@ -33,8 +33,7 @@ from amiga import s3
 
 def _client():
     endpoint = os.environ.get("S3_ENDPOINT", s3.PLAY_ENDPOINT)
-    access = os.environ.get("S3_ACCESS", s3.PLAY_ACCESS)
-    secret = os.environ.get("S3_SECRET", s3.PLAY_SECRET)
+    access, secret = s3.env_credentials()
     return s3.S3Client(endpoint, access, secret,
                        insecure_tls=os.environ.get("S3_INSECURE", "1") == "1")
 
