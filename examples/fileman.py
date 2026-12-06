@@ -243,8 +243,7 @@ def _s3_client_from_env():
     if not _HAS_S3:
         raise RuntimeError("amiga.s3 not available on this build")
     ep = os.environ.get("S3_ENDPOINT", _s3.PLAY_ENDPOINT)
-    ak = os.environ.get("S3_ACCESS",   _s3.PLAY_ACCESS)
-    sk = os.environ.get("S3_SECRET",   _s3.PLAY_SECRET)
+    ak, sk = _s3.env_credentials()
     insecure = os.environ.get("S3_INSECURE", "1") == "1"
     return _s3.S3Client(ep, ak, sk, insecure_tls=insecure)
 

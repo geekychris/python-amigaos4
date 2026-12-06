@@ -1,0 +1,9 @@
+; s3-env-local.example — copy to s3-env-local (gitignored) and fill in.
+; Run with:  execute DH1:s3cli/s3-env-local
+
+setenv S3_ENDPOINT 10.0.2.2:9000
+setenv S3_ACCESS   YOUR_ACCESS_KEY
+setenv S3_SECRET   YOUR_SECRET_KEY
+setenv S3_INSECURE 1
+
+echo "s3-env-local: pointed at 10.0.2.2:9000"

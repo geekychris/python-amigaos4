@@ -1,0 +1,10 @@
+; s3-env-play.example — copy to s3-env-play (gitignored) and fill in.
+; Get the current public sandbox keys from https://play.min.io
+; Run with:  execute DH1:s3cli/s3-env-play
+
+setenv S3_ENDPOINT play.min.io
+setenv S3_ACCESS   YOUR_ACCESS_KEY
+setenv S3_SECRET   YOUR_SECRET_KEY
+setenv S3_INSECURE 1
+
+echo "s3-env-play: pointed at play.min.io"

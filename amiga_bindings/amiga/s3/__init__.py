@@ -29,6 +29,7 @@ from __future__ import annotations
 import datetime
 import hashlib
 import hmac
+import os
 import re
 import time
 import urllib.parse
@@ -370,17 +371,25 @@ class S3Client:
 
 # ----------------------------------------------------------------- convenience
 
-# Public MinIO test endpoint. Well-known creds, wide-open sandbox.
-# Docs: https://min.io/docs/minio/linux/developers/python/minio-py.html
-# These creds rotate very rarely; if they stop working, look at
-#   https://play.min.io  for current values.
+# Public MinIO test endpoint. Credentials are NOT shipped in this repo:
+# supply them via S3_ACCESS / S3_SECRET (see tools/s3cli/README.md).
 PLAY_ENDPOINT = "play.min.io"
-PLAY_ACCESS = "Q3AM3UQ867SPQQA43P2F"
-PLAY_SECRET = "zuf+tfteSlswRu7BJ86wekitnifILbZam1KYY3TG"
+
+
+def env_credentials():
+    """Return (access, secret) from S3_ACCESS / S3_SECRET.
+
+    No fallback: raises RuntimeError if either is unset or empty."""
+    ak = os.environ.get("S3_ACCESS", "")
+    sk = os.environ.get("S3_SECRET", "")
+    if not ak or not sk:
+        raise RuntimeError("S3_ACCESS and S3_SECRET must be set in the "
+                           "environment (see tools/s3cli/README.md)")
+    return ak, sk
 
 
 def play_client(insecure_tls: bool = False) -> S3Client:
-    """Ready-to-use client against play.min.io. For testing only —
-    anyone can read anything you upload."""
-    return S3Client(PLAY_ENDPOINT, PLAY_ACCESS, PLAY_SECRET,
-                    insecure_tls=insecure_tls)
+    """Client against play.min.io using credentials from the environment.
+    For testing only — anyone can read anything you upload."""
+    ak, sk = env_credentials()
+    return S3Client(PLAY_ENDPOINT, ak, sk, insecure_tls=insecure_tls)
